@@ -1,0 +1,33 @@
+name: s
+
+on:
+  repository_dispatch:
+    types: [run-bot]
+  workflow_dispatch: {}
+
+jobs:
+  signup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install --no-cache-dir -r requirements.txt
+          sbase install chromedriver
+
+      - name: Run presale signup
+        env:
+          DATA_CSV_B64: ${{ secrets.DATA_CSV_B64 }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          PAT_TOKEN: ${{ secrets.PAT_TOKEN }}
+          FORM_URL: ${{ secrets.FORM_URL }}
+        run: python signup.py
