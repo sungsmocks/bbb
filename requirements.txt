@@ -1,0 +1,2 @@
+requests>=2.31,<3
+seleniumbase>=4.46.0
